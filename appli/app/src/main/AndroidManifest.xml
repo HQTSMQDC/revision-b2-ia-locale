@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  INTERNET : uniquement pour joindre l'IA de révision sur le portable de l'utilisateur (adresse réglable, via Tailscale,
+  en HTTPS). Tout le reste de l'appli fonctionne hors ligne ; aucune donnée n'est envoyée ailleurs.
+  Permissions du rappel quotidien (produit par le téléphone lui-même) :
+  - POST_NOTIFICATIONS : afficher la notification (demandée une fois sur Android 13 et plus) ;
+  - RECEIVE_BOOT_COMPLETED : reprogrammer le rappel après un redémarrage (accordée automatiquement) ;
+  - USE_EXACT_ALARM (Android 13 et plus) / SCHEDULE_EXACT_ALARM (Android 12) : déclencher le rappel à l'heure pile
+    plutôt qu'« à une heure près » (accordées automatiquement à l'installation d'un APK).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:name=".B2App"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.B2">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Alarme du rappel quotidien (interne à l'appli). -->
+        <receiver
+            android:name=".rappel.RappelRecepteur"
+            android:exported="false" />
+
+        <!-- Événements système protégés (seul Android peut les envoyer) : reprogrammer le rappel. -->
+        <receiver
+            android:name=".rappel.DemarrageRecepteur"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Widget de l'écran d'accueil (exporté : c'est l'écran d'accueil qui le demande). -->
+        <receiver
+            android:name=".widget.WidgetB2"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_b2_info" />
+        </receiver>
+    </application>
+
+</manifest>

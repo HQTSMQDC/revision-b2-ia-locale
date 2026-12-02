@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Petite icône de notification : les trois tuiles de l'icône de l'appli, en blanc (Android la colore lui-même). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group android:translateX="-30" android:translateY="-30">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M37,32 H47 A5,5 0 0 1 52,37 V71 A5,5 0 0 1 47,76 H37 A5,5 0 0 1 32,71 V37 A5,5 0 0 1 37,32 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M61,32 H71 A5,5 0 0 1 76,37 V47 A5,5 0 0 1 71,52 H61 A5,5 0 0 1 56,47 V37 A5,5 0 0 1 61,32 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M61,56 H71 A5,5 0 0 1 76,61 V71 A5,5 0 0 1 71,76 H61 A5,5 0 0 1 56,71 V61 A5,5 0 0 1 61,56 Z" />
+    </group>
+</vector>

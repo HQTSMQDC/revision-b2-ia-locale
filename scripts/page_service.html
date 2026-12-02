@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision B2</title>
+<style>
+:root { --fond: #f6f5f1; --carte: #fff; --texte: #1d1f23; --doux: #5d6470; --bord: #dcd9d1; --accent: #1f5fa8;
+  --cite-fond: #e6effa; --cite-texte: #1a4d8a; --erreur: #b42318; }
+@media (prefers-color-scheme: dark) {
+  :root { --fond: #16181c; --carte: #1f2228; --texte: #e6e6e3; --doux: #a0a6b0; --bord: #343840; --accent: #7fb0ec;
+    --cite-fond: #1d3350; --cite-texte: #a9cbf3; --erreur: #f97066; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.3rem; margin: 4px 0 12px; }
+textarea { width: 100%; min-height: 90px; font: inherit; padding: 10px; border: 1px solid var(--bord);
+  border-radius: 8px; background: var(--carte); color: var(--texte); resize: vertical; }
+label { display: block; font-size: 0.9rem; color: var(--doux); margin: 10px 0 4px; }
+.ligne { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; }
+button:disabled { opacity: 0.5; }
+.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+#reponse { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cite { background: var(--cite-fond); color: var(--cite-texte); border-radius: 4px; padding: 0 3px; font-size: 0.9em; }
+.doux { color: var(--doux); font-size: 0.85rem; }
+.erreur { color: var(--erreur); }
+details summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Révision B2 — question au cours</h1>
+<label for="question">Ta question</label>
+<textarea id="question" placeholder="Ex. : Comment est composé un mot DEMOBUS ?"></textarea>
+<details>
+  <summary>Faire corriger une réponse rédigée</summary>
+  <label for="eleve">Ta réponse (le modèle la compare au cours)</label>
+  <textarea id="eleve"></textarea>
+</details>
+<div class="ligne"><button id="envoyer" type="button">Envoyer</button><span id="etat" class="doux"></span></div>
+<div class="carte" id="resultat" hidden>
+  <div id="reponse"></div>
+  <details id="bloc-extraits"><summary>Extraits du cours utilisés</summary><ul id="extraits" class="doux"></ul></details>
+  <div id="mesures" class="doux"></div>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const echapper = t => t.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const mettreEnForme = t => echapper(t)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\[\]]*?p\.\s*\d[^\[\]]*)\]/g, '<span class="cite">[$1]</span>');
+
+$('envoyer').addEventListener('click', async () => {
+  const question = $('question').value.trim();
+  if (!question) return;
+  const eleve = $('eleve').value.trim();
+  const corps = {question};
+  if (eleve) corps.reponse_eleve = eleve;
+  $('envoyer').disabled = true;
+  $('resultat').hidden = false;
+  $('reponse').textContent = ''; $('extraits').innerHTML = ''; $('mesures').textContent = '';
+  $('etat').textContent = 'Recherche dans les cours… (jusqu\'à 30 s si le modèle doit se charger)';
+  let texte = '';
+  try {
+    const r = await fetch('/question', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                        body: JSON.stringify(corps)});
+    if (!r.ok) throw new Error((await r.json()).erreur || r.status);
+    const lecteur = r.body.getReader(), decodeur = new TextDecoder();
+    let reste = '';
+    for (;;) {
+      const {value, done} = await lecteur.read();
+      if (done) break;
+      reste += decodeur.decode(value, {stream: true});
+      const lignes = reste.split('\n'); reste = lignes.pop();
+      for (const l of lignes) {
+        if (!l.trim()) continue;
+        const ev = JSON.parse(l);
+        if (ev.type === 'extraits') {
+          $('etat').textContent = 'Le modèle rédige…';
+          $('extraits').innerHTML = ev.extraits.map(e => `<li>${echapper(e.fichier)}, p. ${e.page}</li>`).join('');
+        } else if (ev.type === 'texte') {
+          texte += ev.texte; $('reponse').innerHTML = mettreEnForme(texte);
+        } else if (ev.type === 'fin') {
+          $('reponse').innerHTML = mettreEnForme(ev.reponse);
+          const m = ev.mesures;
+          $('mesures').textContent = `1er mot ${m.premier_mot_s} s · ${m.generation_tok_s} mots/s · total ${m.duree_totale_s} s`;
+          $('etat').textContent = '';
+        } else if (ev.type === 'erreur') {
+          throw new Error(ev.message);
+        }
+      }
+    }
+  } catch (e) {
+    $('etat').innerHTML = `<span class="erreur">Erreur : ${echapper(String(e.message || e))}</span>`;
+  } finally {
+    $('envoyer').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

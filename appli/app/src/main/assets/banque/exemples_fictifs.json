@@ -1,0 +1,15 @@
+{
+  "description": "EXEMPLES FICTIFS : contenu inventé pour essayer l'appli. Aucune question ne vient d'un cours ni d'un examen. Supprimer ce fichier pour démarrer avec une banque vide.",
+  "questions": [
+    {"id": "EXEMPLE-QCM-001", "module": "M5", "chapitre": "Exemple fictif", "enonce": "[EXEMPLE FICTIF] Dans le manuel imaginaire de l'avion « Démo 100 », de quelle couleur est le voyant d'essai ?", "choix": ["Bleu", "Vert", "Orange"], "bonne": 0, "explication": "Réponse inventée pour montrer la correction : le « Démo 100 » n'existe pas.", "source": {"fichier": "Exemple_fictif.pdf", "page": 1}, "statut": "a_verifier", "fictive": true},
+    {"id": "EXEMPLE-QCM-002", "module": "M3", "chapitre": "Exemple fictif", "enonce": "[EXEMPLE FICTIF] Combien de tiroirs compte la caisse à outils imaginaire « Démo » ?", "choix": ["Deux", "Trois", "Quatre"], "bonne": 1, "explication": "Réponse inventée pour montrer la répétition espacée.", "source": {"fichier": "Exemple_fictif.pdf", "page": 2}, "statut": "a_verifier", "fictive": true}
+  ],
+  "sujets_qd": [
+    {"id": "EXEMPLE-QD-001", "chapitre": "Exemple fictif", "sujet": "[EXEMPLE FICTIF] Décris comment ranger la caisse à outils imaginaire « Démo » après une intervention.", "reponse_modele": "Compter les outils, nettoyer chacun, le remettre à sa place, puis noter que la caisse est complète.", "points_cles": [{"texte": "Compter les outils", "page": 3}, {"texte": "Nettoyer les outils", "page": 3}, {"texte": "Remettre chaque outil à sa place", "page": 3}, {"texte": "Noter que la caisse est complète", "page": 3}], "source": {"fichier": "Exemple_fictif.pdf"}, "statut": "a_verifier", "fictive": true}
+  ],
+  "glossaire": [
+    {"id": "EXEMPLE-GL-1", "sigle": "EXA", "developpe": "Exemple A (fictif)", "definition": "Abréviation inventée pour montrer le glossaire.", "module": "M5", "source": {"fichier": "Exemple_fictif.pdf", "page": 4}, "statut": "a_verifier", "fictive": true},
+    {"id": "EXEMPLE-GL-2", "sigle": "EXB", "developpe": "Exemple B (fictif)", "definition": "Deuxième abréviation inventée.", "module": "M3", "source": {"fichier": "Exemple_fictif.pdf", "page": 4}, "statut": "a_verifier", "fictive": true},
+    {"id": "EXEMPLE-GL-3", "sigle": "EXC", "developpe": "Exemple C (fictif)", "definition": "Troisième abréviation inventée.", "module": "M7", "source": {"fichier": "Exemple_fictif.pdf", "page": 4}, "statut": "a_verifier", "fictive": true}
+  ]
+}
