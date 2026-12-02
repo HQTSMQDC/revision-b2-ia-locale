@@ -1,0 +1,24 @@
+# Cours en PDF : lourds et protégés, jamais versionnés
+*.pdf
+*.PDF
+cours-pdf/
+
+# Fichiers système Windows
+Thumbs.db
+desktop.ini
+
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+# Clés de signature : à garder précieusement, jamais dans Git
+*.jks
+*.keystore
+
+# Livrables
+*.apk
+*.aab
