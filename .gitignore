@@ -1,0 +1,10 @@
+# Cours privés, index (contient le texte des cours), banques de questions, journaux
+cours/*
+!cours/demo/
+index/
+banque_questions/
+journaux/
+__pycache__/
+*.sqlite
+*.log
+.env
